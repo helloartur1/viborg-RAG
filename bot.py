@@ -18,16 +18,13 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 
-# -------------------- UTF-8 --------------------
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-# -------------------- TOKENS --------------------
 telegram_key = os.getenv("TELEGRAM_TOKEN")
 api_key = os.getenv("OPENAI_API_KEY")
 deepseek_api_key = os.getenv("DEEPSEEK_API_KEY")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-# -------------------- RAG CONFIG --------------------
 RAGS = {
     "history": {
         "title": "history",
@@ -117,7 +114,7 @@ class SimpleRAGSystemWithLLM(SimpleRag):
 
 embeddings = OpenAIEmbeddings(
     model="text-embedding-3-large",
-    api_key=OPENAI_API_KEY
+    api_key=api_key
 )
 
 rags = {}
@@ -139,14 +136,13 @@ for key, cfg in RAGS.items():
         )
 
     rags[key] = SimpleRAGSystemWithLLM(
-        api_key=DEEPSEEK_API_KEY,
+        api_key=deepseek_api_key,
         system_prompt=cfg["system_prompt"]
     )
     dbs[key] = db
 
 
-# -------------------- TELEGRAM BOT --------------------
-bot = Bot(TELEGRAM_TOKEN)
+bot = Bot(telegram_key)
 dp = Dispatcher()
 
 user_state = {}  # user_id -> rag key
