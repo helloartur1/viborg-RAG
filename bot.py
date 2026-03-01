@@ -11,7 +11,7 @@ from aiogram.types import (
     CallbackQuery
 )
 from aiogram.filters import Command
-
+from dotenv import load_dotenv
 import openai
 from docx import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -19,7 +19,7 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
-
+load_dotenv()
 telegram_key = os.getenv("TELEGRAM_TOKEN")
 api_key = os.getenv("OPENAI_API_KEY")
 deepseek_api_key = os.getenv("DEEPSEEK_API_KEY")
